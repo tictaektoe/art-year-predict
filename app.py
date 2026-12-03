@@ -115,14 +115,29 @@ def feature_predict(model, artists):
     print(f"   시기: {era_name(year)}")
 
 
+# ---------------------------------------------------------------- 기능 2
+def feature_compare_medium(model, artists):
+    """기능 2: 작가·크기·소장 연도는 그대로 두고 매체만 바꿨을 때 예측 제작 연도를 비교한다."""
+    print("\n[2] 매체별 예측 연도 비교")
+    artist, _, width, height, acq = ask_artwork(artists, with_medium=False)
+    print(f"\n  {artist} / {width:g}x{height:g}cm / 소장 {acq}년")
+    print("  매체     예측 제작 연도")
+    for medium in MEDIUM_GROUPS:
+        year = predict_year(model, artist, medium, width, height, acq)
+        print(f"  {medium:<6} {year:>8.0f}년경")
+    print("\n=> 같은 작가라도 매체에 따라 작업 시기가 달라지는 경향을 볼 수 있습니다.")
+
+
 def main():
     model, artists = load_resources()
     print("=== 미술 작품 제작 연도 예측 서비스 (Tate 소장품 기반) ===")
     while True:
-        print("\n1) 제작 연도 예측   0) 종료")
+        print("\n1) 제작 연도 예측   2) 매체별 연도 비교   0) 종료")
         choice = input("메뉴 선택: ").strip()
         if choice == "1":
             feature_predict(model, artists)
+        elif choice == "2":
+            feature_compare_medium(model, artists)
         elif choice == "0":
             print("종료합니다.")
             break
