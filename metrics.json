@@ -1,0 +1,75 @@
+{
+  "data": {
+    "raw_rows": 69201,
+    "turner_removed": 39389,
+    "after_dropna": 23380,
+    "after_size_filter": 23362,
+    "missing_values": 0,
+    "n_artists": 2936
+  },
+  "n_train": 18689,
+  "n_test": 4673,
+  "comparison": {
+    "LinearRegression": {
+      "R2": 0.901,
+      "MAE": 10.6,
+      "fit_sec": 0.0
+    },
+    "DecisionTree": {
+      "R2": 0.9121,
+      "MAE": 8.0,
+      "fit_sec": 0.1
+    },
+    "RandomForest": {
+      "R2": 0.9344,
+      "MAE": 7.0,
+      "fit_sec": 1.8
+    },
+    "HistGradientBoosting": {
+      "R2": 0.9289,
+      "MAE": 8.2,
+      "fit_sec": 0.2
+    }
+  },
+  "tuned": {
+    "R2": 0.9289,
+    "MAE": 8.2,
+    "best_params": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31
+    },
+    "cv_best_R2": 0.9242,
+    "unseen_artist_R2": 0.4187,
+    "unseen_artist_MAE": 35.5
+  },
+  "year_describe": {
+    "count": 23362.0,
+    "mean": 1938.7,
+    "std": 66.6,
+    "min": 1545.0,
+    "25%": 1917.0,
+    "50%": 1968.0,
+    "75%": 1980.0,
+    "max": 2012.0
+  },
+  "medium_counts": {
+    "판화": 11064,
+    "유화": 4089,
+    "드로잉": 1684,
+    "사진": 1583,
+    "조각": 1384,
+    "수채": 1355,
+    "기타": 1261,
+    "아크릴": 395,
+    "영상": 318,
+    "구아슈": 229
+  },
+  "top_artists": {
+    "Moore, Henry, OM, CH": 614,
+    "Daniell, William": 612,
+    "Beuys, Joseph": 514,
+    "Paolozzi, Sir Eduardo": 385,
+    "Phillips, Esq Tom": 274
+  }
+}
