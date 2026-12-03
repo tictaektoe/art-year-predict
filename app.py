@@ -128,16 +128,36 @@ def feature_compare_medium(model, artists):
     print("\n=> 같은 작가라도 매체에 따라 작업 시기가 달라지는 경향을 볼 수 있습니다.")
 
 
+# ---------------------------------------------------------------- 기능 3
+def feature_verify(model, artists):
+    """기능 3: 작품에 표기된 제작 연도가 모델의 예측과 얼마나 맞는지 검증한다(연대 감정 보조)."""
+    print("\n[3] 표기 연도 검증")
+    artist, medium, width, height, acq = ask_artwork(artists)
+    claimed = ask_int("작품에 표기된(주장된) 제작 연도: ", 1500, acq)
+    year = predict_year(model, artist, medium, width, height, acq)
+    diff = claimed - year
+    print(f"\n  모델 예측: {year:.0f}년경 / 표기 연도: {claimed}년 (차이 {diff:+.0f}년)")
+    if abs(diff) <= 15:
+        verdict = "일치 (평균 오차 8년의 약 2배 이내)"
+    elif abs(diff) <= 40:
+        verdict = "다소 차이 (작가의 초기작·후기작이거나 정보가 달랐을 수 있어 추가 확인 권장)"
+    else:
+        verdict = "큰 차이 (입력 정보나 표기 연도를 다시 확인해 보세요)"
+    print(f"=> 판단: {verdict}")
+
+
 def main():
     model, artists = load_resources()
     print("=== 미술 작품 제작 연도 예측 서비스 (Tate 소장품 기반) ===")
     while True:
-        print("\n1) 제작 연도 예측   2) 매체별 연도 비교   0) 종료")
+        print("\n1) 제작 연도 예측   2) 매체별 연도 비교   3) 표기 연도 검증   0) 종료")
         choice = input("메뉴 선택: ").strip()
         if choice == "1":
             feature_predict(model, artists)
         elif choice == "2":
             feature_compare_medium(model, artists)
+        elif choice == "3":
+            feature_verify(model, artists)
         elif choice == "0":
             print("종료합니다.")
             break
